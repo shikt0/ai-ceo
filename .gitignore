@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+server/data/
+
+*.png
+.env.*
+!.env.example
