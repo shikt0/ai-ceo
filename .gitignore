@@ -1,8 +1,18 @@
+# Dependencies, build output and local tools
 node_modules/
 dist/
-.env
-server/data/
+coverage/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
 
-*.png
+# Local configuration and account records
+.env
 .env.*
 !.env.example
+server/data/
+
+# Keep private screenshots out of commits
+*.png
+!docs/assets/dashboard.png

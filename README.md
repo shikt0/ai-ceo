@@ -1,72 +1,67 @@
-# AI CEO — AI Marketing Workspace
+# AI CEO
 
-A MERN-stack marketing workspace prototype designed for small businesses in Bangladesh. Plan content, review creative work, manage customer conversations and monitor marketing performance from a single dashboard.
+A marketing workspace prototype for small businesses in Bangladesh. Plan a campaign, review social posts, and track the team's work from one dashboard.
 
-## Live demo
+**[Open the live demo](https://ai-ceo-demo-qdpd.onrender.com)** · [Run locally](#run-locally) · [Configuration and deployment](docs/setup.md)
 
-**[Launch AI CEO](https://ai-ceo-demo-qdpd.onrender.com)**
+![AI CEO dashboard showing audience growth, campaign metrics and two posts waiting for approval](docs/assets/dashboard.png)
 
-Create an account using email and password or sign in with Google. The dashboard is protected by server-side session authentication and owner authorization.
+## Try a campaign
 
-The demo is hosted on Render's free tier, so the first request after inactivity may take 50 seconds or longer.
+1. Create an account and open **Content studio**. Choose **Create content**, enter a title, and generate a sample caption.
+2. Save the draft, select **Submit review**, then go to **Approvals** to approve or reject it.
+3. Schedule an approved post and find it in **Content calendar**. The sample campaign is set in December 2026.
+4. Open **AI inbox** to try a suggested reply, update a task in **Team tasks**, or export the sample metrics from **Reports**.
 
-## Features
+The hosted demo may take a minute to wake up. Use sample business and customer information.
 
-- Public landing page with product information, workflow and illustrative pricing.
-- Email registration, Google sign-in, personalized greeting and profile logout menu.
-- Business profile and simulated Facebook/Instagram connections.
-- Sample business analysis, SWOT analysis and marketing recommendations.
-- Interactive content calendar, content studio and approval workflow.
-- Demo customer inbox, suggested replies and team task board.
-- Sample analytics, CSV export, printable reports and subscription interface.
-- Per-account browser storage for demo workspace changes.
+## What works in this prototype
 
-## Technology stack
-
-| Layer | Technology |
+| Area | Behavior |
 | --- | --- |
-| Frontend | React, Vite, CSS, Lucide React |
-| Backend | Node.js, Express |
-| Database | MongoDB Atlas, Mongoose |
-| Authentication | Scrypt password hashing, HTTP-only session cookies, Google Identity Services |
-| Hosting | Render (Singapore), HTTPS |
+| Accounts | Email signup, password login, optional Google sign-in, and a session-protected owner dashboard |
+| Workspace | Editable business profile, drafts, approvals, task status, and replies saved per account in the current browser |
+| Reporting | Charts, CSV export, and printable reports built from sample metrics |
+| Simulation | AI analysis, captions, and reply suggestions use predefined examples. Scheduling, social connections, messaging, and billing never publish, send, or charge anything. |
 
-## Local development
+## Run locally
 
-Prerequisites: Node.js 22+ and npm.
+Install Node.js 22 or newer with npm. The default setup runs without a database server or Google credentials.
 
-```bash
+```sh
 git clone https://github.com/shikt0/ai-ceo.git
 cd ai-ceo
 npm ci
-```
-
-Copy `.env.example` to `.env` and configure your own values. Then run these commands in separate terminals:
-
-```bash
 npm run server
 ```
 
-```bash
+Leave the API running. In a second terminal, run the following from the same directory.
+
+```sh
 npm run dev
 ```
 
-Open http://127.0.0.1:5178. The frontend proxies API requests to port 5180. MongoDB is optional for local development; without it, account data is stored in an ignored local file.
+Open [http://127.0.0.1:5178](http://127.0.0.1:5178) and create a local account. Vite forwards `/api` requests to Express on port 5180. Local accounts are separate from the hosted demo.
 
-## Deployment
+## Code guide
 
-The live application serves the compiled React frontend and Express API from the same HTTPS origin. MongoDB Atlas stores user accounts and sessions. Render automatically deploys pushes to `main`.
+| Path | Responsibility |
+| --- | --- |
+| [src/App.jsx](src/App.jsx) and [src/api.js](src/api.js) | Routing, session checks, and HTTP requests |
+| [src/public/](src/public/) | Landing page, signup, and sign-in |
+| [src/dashboard/](src/dashboard/) | Workspace state, navigation, reusable components, and sample records |
+| [src/dashboard/pages/](src/dashboard/pages/) | Individual screens, including the shared studio and approval view |
+| [src/styles/](src/styles/) | Public site and workspace CSS |
+| [server/](server/) | Express startup, API middleware, authentication, and MongoDB or local storage |
+| [tests/](tests/) | API tests using temporary, isolated account data |
 
-Build: `npm ci --include=dev && npm run build`
+The frontend uses React, Vite, and Lucide icons. The Express API uses Mongoose for MongoDB and Google Identity Services for optional Google sign-in.
 
-Start: `npm run server`
+## Verify changes
 
-Required production configuration: `NODE_ENV=production`, `MONGODB_URI`, `GOOGLE_CLIENT_ID` (for Google sign-in), `COOKIE_SECURE=true`, and `APP_ORIGIN`. Register the deployed HTTPS origin in Google Cloud. The application uses the hosting platform's `PORT`.
+```sh
+npm test
+npm run build
+```
 
-## Demo scope
-
-Marketing analysis, content generation, customer messages, social publishing, payment flows and metrics use simulated data. This is a functional authentication and UI prototype, not a fully integrated marketing service. Workspace changes remain in browser storage; local accounts are not migrated to the hosted database. Google sign-in was tested on the deployed site, but availability for all external accounts has not been verified. A separate employee portal is not implemented.
-
-## Security
-
-Environment files, local authentication data, dependencies and build artifacts are excluded from Git. Do not commit database credentials or OAuth secrets. The backend verifies Google ID tokens and checks session and role permissions on protected endpoints. Further security review is recommended before production use.
+The tests cover local startup, session checks, signup, login, duplicate registration, and logout. The build writes the frontend to `dist/`. See the [setup guide](docs/setup.md) for storage details and production settings.
